@@ -1,8 +1,9 @@
 from groq import Groq
+import os
 
 client = Groq(
-    api_key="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"
-)
+    API_KEY = os.getenv("GROQ_API_KEY")
+    )
 
 def ask_gemini(prompt):
 
