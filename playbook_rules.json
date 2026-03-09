@@ -1,0 +1,10 @@
+{
+  "document_type": "invoice",
+  "required_fields": [
+    "invoice_number",
+    "company_name",
+    "date",
+    "amount",
+    "tax_id"
+  ]
+}

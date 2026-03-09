@@ -1,0 +1,60 @@
+{
+    "nodes": [
+        {
+            "id": "invoice_1",
+            "type": "Invoice"
+        },
+        {
+            "id": "invoice_number_50064",
+            "type": "invoice_number",
+            "value": "50064"
+        },
+        {
+            "id": "company_name_\u05e1\u05de \u05ea\u05d9\u05e0\u05d5\u05d1\u05e9\u05d7",
+            "type": "company_name",
+            "value": "\u05e1\u05de \u05ea\u05d9\u05e0\u05d5\u05d1\u05e9\u05d7"
+        },
+        {
+            "id": "date_13/08/2025",
+            "type": "date",
+            "value": "13/08/2025"
+        },
+        {
+            "id": "amount_\u20aa5,900.00",
+            "type": "amount",
+            "value": "\u20aa5,900.00"
+        },
+        {
+            "id": "tax_id_513862631",
+            "type": "tax_id",
+            "value": "513862631"
+        }
+    ],
+    "edges": [
+        {
+            "from": "invoice_1",
+            "to": "invoice_number_50064",
+            "relation": "invoice_number"
+        },
+        {
+            "from": "invoice_1",
+            "to": "company_name_\u05e1\u05de \u05ea\u05d9\u05e0\u05d5\u05d1\u05e9\u05d7",
+            "relation": "company_name"
+        },
+        {
+            "from": "invoice_1",
+            "to": "date_13/08/2025",
+            "relation": "date"
+        },
+        {
+            "from": "invoice_1",
+            "to": "amount_\u20aa5,900.00",
+            "relation": "amount"
+        },
+        {
+            "from": "invoice_1",
+            "to": "tax_id_513862631",
+            "relation": "tax_id"
+        }
+    ]
+}

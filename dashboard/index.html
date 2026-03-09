@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Invoice Graph Dashboard</title>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+  </head>
+
+  <body>
+    <h2>Invoice Graph Viewer</h2>
+
+    <select id="fileSelect"></select>
+    <button onclick="loadGraph()">Load Graph</button>
+
+    <svg width="800" height="600"></svg>
+
+    <script>
+      async function loadFiles() {
+        const res = await fetch("http://127.0.0.1:8000/graphs");
+        const files = await res.json();
+
+        const select = document.getElementById("fileSelect");
+
+        files.forEach((f) => {
+          const option = document.createElement("option");
+          option.value = f;
+          option.text = f;
+          select.appendChild(option);
+        });
+      }
+
+      async function loadGraph() {
+        const name = document.getElementById("fileSelect").value;
+
+        const res = await fetch(`http://127.0.0.1:8000/graph/${name}`);
+        const data = await res.json();
+
+        drawGraph(data);
+      }
+
+      function drawGraph(graph) {
+        const svg = d3.select("svg");
+
+        svg.selectAll("*").remove();
+
+        const simulation = d3
+          .forceSimulation(graph.nodes)
+          .force(
+            "link",
+            d3
+              .forceLink(graph.edges)
+              .id((d) => d.id)
+              .distance(120)
+          )
+          .force("charge", d3.forceManyBody().strength(-400))
+          .force("center", d3.forceCenter(400, 300));
+
+        const link = svg
+          .append("g")
+          .selectAll("line")
+          .data(graph.edges)
+          .enter()
+          .append("line")
+          .style("stroke", "#999");
+
+        const node = svg
+          .append("g")
+          .selectAll("circle")
+          .data(graph.nodes)
+          .enter()
+          .append("circle")
+          .attr("r", 10)
+          .style("fill", "steelblue")
+          .call(d3.drag());
+
+        const label = svg
+          .append("g")
+          .selectAll("text")
+          .data(graph.nodes)
+          .enter()
+          .append("text")
+          .text((d) => d.type)
+          .attr("font-size", 12);
+
+        simulation.on("tick", () => {
+          link
+            .attr("x1", (d) => d.source.x)
+            .attr("y1", (d) => d.source.y)
+            .attr("x2", (d) => d.target.x)
+            .attr("y2", (d) => d.target.y);
+
+          node.attr("cx", (d) => d.x).attr("cy", (d) => d.y);
+
+          label.attr("x", (d) => d.x + 10).attr("y", (d) => d.y);
+        });
+      }
+
+      loadFiles();
+    </script>
+  </body>
+</html>
